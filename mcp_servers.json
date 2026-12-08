@@ -1,0 +1,32 @@
+{
+  "servers": [
+    {
+      "name": "feishu",
+      "enabled": true,
+      "transport": "stdio",
+      "command": "lark-mcp",
+      "args": [
+        "mcp",
+        "-a",
+        "${FEISHU_APP_ID}",
+        "-s",
+        "${FEISHU_APP_SECRET}",
+        "-t",
+        "${FEISHU_MCP_TOOLS}"
+      ],
+      "approval": "risky_writes",
+      "timeout_seconds": 30,
+      "description": "飞书官方 MCP（本地 stdio 模式：消息、云文档、多维表格；需先 npm install -g @larksuiteoapi/lark-mcp）"
+    },
+    {
+      "name": "feishu_streamable_http",
+      "enabled": false,
+      "transport": "streamable_http",
+      "url": "${FEISHU_MCP_URL}",
+      "headers": {},
+      "approval": "risky_writes",
+      "timeout_seconds": 30,
+      "description": "Streamable HTTP 模式示例：把 enabled 改为 true 并在 .env 填入 FEISHU_MCP_URL 即可连接"
+    }
+  ]
+}

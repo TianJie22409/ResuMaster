@@ -1,0 +1,29 @@
+[project]
+name = "resumaster"
+version = "0.1.0"
+description = "个人求职与学习数字员工（基于 OpenAI Agents SDK）"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai-agents>=0.0.15",
+    "openpyxl>=3.1.5",
+    "prompt-toolkit>=3.0.53",
+    "pydantic-settings>=2.10.0",
+    "pypdf>=7.3.0",
+    "python-docx>=1.2.0",
+    "requests>=2.34.2",
+    # 阶段三第 5 关：带登录态抓网页要驱动本机浏览器（用 msedge / chrome 通道，不用下载浏览器）
+    "playwright>=1.65.3",
+    # 阶段二 Web 外壳（app/）专用依赖；内核 resumaster/ 不依赖它们
+    "fastapi>=0.115.0",
+    "python-dotenv>=1.0.0",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.30.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+

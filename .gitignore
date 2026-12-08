@@ -1,0 +1,28 @@
+# Python 运行产生的缓存与临时文件
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info/
+
+# pytest 的缓存目录（跑测试时自动生成，不需要存档）
+.pytest_cache/
+
+# 虚拟环境（体积很大，不需要存档，克隆后用 uv sync 即可还原）
+.venv/
+
+# 密钥与本地环境文件（绝对不能上传到 Git，防止 API Key 泄露；仅放行公开模板 .env.example）
+.env
+.env.*
+!.env.example
+
+# 本地运行产生的数据（个人待办、笔记、简历、长期记忆、知识库、网页登录态与 Web 数据库等隐私数据）
+data/
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+
+# 编辑器本地配置
+.vscode/
+.idea/
